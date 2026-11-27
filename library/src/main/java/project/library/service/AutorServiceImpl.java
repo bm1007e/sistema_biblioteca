@@ -2,6 +2,7 @@ package project.library.service;
 
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import project.library.dto.AutorRequest;
 import project.library.dto.AutorResponse;
 import project.library.entity.Autor;
@@ -30,6 +31,7 @@ public class AutorServiceImpl implements AutorService{
         return autorMapper.toResponse(autorCreado);
     }
 
+    @Transactional (readOnly = true)
     @Override
     public AutorResponse findById(Long id) {
         Autor buscarRepository = autorRepository.findById(id)

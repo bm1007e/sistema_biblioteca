@@ -2,6 +2,7 @@ package project.library.entity;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 @Getter
@@ -17,7 +18,8 @@ public class Autor {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 
-    
+    @NotBlank
     private String nombre;
+    @NotBlank
     private String paisDeNacimiento;
 }
