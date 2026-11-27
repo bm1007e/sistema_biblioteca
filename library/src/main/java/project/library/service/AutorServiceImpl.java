@@ -1,0 +1,46 @@
+package project.library.service;
+
+
+import org.springframework.stereotype.Service;
+import project.library.dto.AutorRequest;
+import project.library.dto.AutorResponse;
+import project.library.entity.Autor;
+import project.library.exception.AutorNoEncontradoException;
+import project.library.mapper.AutorMapper;
+import project.library.repository.AutorRepository;
+
+
+
+@Service
+public class AutorServiceImpl implements AutorService{
+
+    private final AutorRepository autorRepository;
+    private final AutorMapper autorMapper;
+
+    public AutorServiceImpl (AutorRepository autorRepository, AutorMapper autorMapper) {
+        this.autorRepository = autorRepository;
+        this.autorMapper = autorMapper;
+    }
+
+
+    @Override
+    public AutorResponse crear(AutorRequest autorRequest) {
+        Autor autoraGuardar = autorMapper.toEntity(autorRequest);
+        Autor autorCreado = autorRepository.save(autoraGuardar);
+        return autorMapper.toResponse(autorCreado);
+    }
+
+    @Override
+    public AutorResponse findById(Long id) {
+        Autor buscarRepository = autorRepository.findById(id)
+                .orElseThrow(() -> new AutorNoEncontradoException("autor con id " + id + " no encontrado" ));
+
+        AutorResponse response = autorMapper.toResponse(buscarRepository);
+
+
+        return response;
+    }
+
+
+
+}
