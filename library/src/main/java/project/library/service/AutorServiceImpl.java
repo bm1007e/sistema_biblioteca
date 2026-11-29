@@ -23,7 +23,7 @@ public class AutorServiceImpl implements AutorService{
         this.autorMapper = autorMapper;
     }
 
-
+@Transactional (rollbackFor = Exception.class)
     @Override
     public AutorResponse crear(AutorRequest autorRequest) {
         Autor autoraGuardar = autorMapper.toEntity(autorRequest);

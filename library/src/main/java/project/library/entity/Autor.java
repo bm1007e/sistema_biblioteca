@@ -18,7 +18,7 @@ public class Autor {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 
-    @NotBlank
+    @NotBlank (message = "escriba un nombre valido1")
     private String nombre;
     @NotBlank
     private String paisDeNacimiento;
