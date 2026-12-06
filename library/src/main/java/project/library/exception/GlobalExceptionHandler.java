@@ -42,6 +42,14 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(respuestaError.status()).body(respuestaError);
     }
 
+    @ExceptionHandler(NoexisteDato.class)
+    public ResponseEntity<ErrorResponse> datosNoEncontrados (NoexisteDato ex) {
+
+        ErrorResponse errorDatosNoEncontrados = new ErrorResponse(HttpStatus.UNPROCESSABLE_CONTENT.value()," los IDs que no encontraron fueron " + ex.getMessage(),LocalDateTime.now() );
+        log.warn("datos no encontrados ");
+
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).body(errorDatosNoEncontrados);
+    }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> manejadorErrorGeneral (Exception ex) {

@@ -15,11 +15,13 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(name = "titulo")
 public class Titulo {
 
-    @Id @GeneratedValue(strategy =GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy =GenerationType.IDENTITY)
     private Long id;
-    private String nombre;
+    private String nombreTitulo;
 
 
     @ManyToMany
