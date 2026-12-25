@@ -1,0 +1,26 @@
+
+name: Java CI with Maven
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25' # Cambia a '17' si tu pom.xml usa Java 17
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Ejecutar tests con Maven
+        run: mvn -B test
