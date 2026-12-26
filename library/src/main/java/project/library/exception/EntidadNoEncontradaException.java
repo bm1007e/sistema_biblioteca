@@ -1,9 +1,9 @@
 package project.library.exception;
 
-public class  AutorNoEncontradoException extends RuntimeException {
+public class  EntidadNoEncontradaException extends RuntimeException {
 
 
-    public AutorNoEncontradoException(String message) {
+    public EntidadNoEncontradaException(String message) {
         super(message);
     }
 

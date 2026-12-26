@@ -3,7 +3,7 @@ name: Java CI with Maven
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "funcionalidad_de_titulos_y_generos" ]
   pull_request:
     branches: [ "main" ]
 
@@ -18,9 +18,11 @@ jobs:
       - name: Configurar JDK
         uses: actions/setup-java@v4
         with:
-          java-version: '25' # Cambia a '17' si tu pom.xml usa Java 17
+          java-version: '25' # o '17' según tu pom.xml
           distribution: 'temurin'
           cache: maven
+          cache-dependency-path: library/pom.xml
 
       - name: Ejecutar tests con Maven
+        working-directory: library
         run: mvn -B test

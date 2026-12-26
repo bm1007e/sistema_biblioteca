@@ -20,6 +20,6 @@ public class Autor {
 
     @NotBlank (message = "escriba un nombre valido1")
     private String nombre;
-    @NotBlank
+    @NotBlank (message = "escriba un pais valido1")
     private String paisDeNacimiento;
 }
