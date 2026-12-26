@@ -6,10 +6,11 @@ import org.springframework.transaction.annotation.Transactional;
 import project.library.dto.AutorRequest;
 import project.library.dto.AutorResponse;
 import project.library.entity.Autor;
-import project.library.exception.AutorNoEncontradoException;
+import project.library.exception.EntidadNoEncontradaException;
 import project.library.mapper.AutorMapper;
 import project.library.repository.AutorRepository;
 
+import java.util.List;
 
 
 @Service
@@ -35,7 +36,7 @@ public class AutorServiceImpl implements AutorService{
     @Override
     public AutorResponse findById(Long id) {
         Autor buscarRepository = autorRepository.findById(id)
-                .orElseThrow(() -> new AutorNoEncontradoException("autor con id " + id + " no encontrado" ));
+                .orElseThrow(() -> new EntidadNoEncontradaException("autor con id " + id + " no encontrado" ));
 
         AutorResponse response = autorMapper.toResponse(buscarRepository);
 
