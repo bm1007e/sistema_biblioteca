@@ -18,7 +18,7 @@ jobs:
       - name: Configurar JDK
         uses: actions/setup-java@v4
         with:
-          java-version: '21' # o '17' según tu pom.xml
+          java-version: '25' # o '17' según tu pom.xml
           distribution: 'temurin'
           cache: maven
           cache-dependency-path: library/pom.xml
