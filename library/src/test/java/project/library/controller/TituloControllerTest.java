@@ -80,7 +80,8 @@ class TituloControllerTest {
 
         mockMvc.perform(get("/titulos/{id}", id))
                 .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.message").value("Titulo con id 100 no encontrado"));
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.mensaje").value("Titulo con id 100 no encontrado"));
 
         verify(tituloService,times(1)).findById(id);
 
@@ -131,12 +132,4 @@ class TituloControllerTest {
         verify(tituloService, never()).crearTitulo(any());
     }
 
-
-    @Test
-    void crearTitulo() {
-    }
-
-    @Test
-    void buscarUnTitulo() {
-    }
 }

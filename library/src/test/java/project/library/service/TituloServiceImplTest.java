@@ -78,18 +78,23 @@ class TituloServiceImplTest {
         GeneroInformacion generoInformacion2 = new GeneroInformacion(20L,"fantasia");
         Set<GeneroInformacion> listaGeneros = Set.of(generoInformacion,generoInformacion2);
 
-        Titulo tituloEntidad = new Titulo();
+        Titulo tituloEntidad = new Titulo(
+                200L,
+                "clean code",
+                autoresSet,
+                generoSet
+        );
         TituloResponse responseEsperado =new TituloResponse(200L, listaAutores, listaGeneros,"clean code");
 
         when(autorRepository.findAllById(idAutoresSolicitados)).thenReturn(autoresEncontrados);
         when(generoRepository.findAllById(idGenerosSolicitados)).thenReturn(generosEncontrados);
-        when(tituloMapper.toEntity(eq("clean code"),anySet(),anySet())).thenReturn(tituloEntidad);
+        when(tituloMapper.toEntity(eq("clean code"),eq(autoresSet),eq(generoSet))).thenReturn(tituloEntidad);
         when(tituloRepository.save(tituloEntidad)).thenReturn(tituloEntidad);
         when(tituloMapper.toResponse(tituloEntidad)).thenReturn(responseEsperado);
 
 
         TituloResponse resultado = tituloService.crearTitulo(request);
-        verify(tituloMapper).toEntity(any(),autoresSet,generoSet);
+        verify(tituloMapper).toEntity("clean code",autoresSet,generoSet);
 
         assertEquals(responseEsperado, resultado);
         verify(tituloRepository,times(1)).save(tituloEntidad);
